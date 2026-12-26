@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مُنقذ - الصفحة الرئيسية</title>
+<style>
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f0f7fa;
+    color: #17324d;
+    text-align: center;
+}
+header {
+    background: #087e8b;
+    color: white;
+    padding: 25px 15px;
+}
+header h1 {
+    font-size: 35px;
+    margin: 5px;
+}
+header p {
+    margin: 8px;
+}
+.container {
+    padding: 25px 15px;
+}
+.welcome {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+.card {
+    background: white;
+    margin: 15px auto;
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 400px;
+    box-shadow: 0 3px 10px #d5e3e8;
+}
+.card h2 {
+    color: #087e8b;
+}
+button {
+    background: #087e8b;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+footer {
+    background: #17324d;
+    color: white;
+    padding: 15px;
+    margin-top: 25px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>🏥 مُنقذ</h1>
+    <p>ثانية تصنع الفرق</p>
+</header>
+
+<div class="container">
+
+    <div class="welcome">
+        <h2>أهلاً بك في تطبيق مُنقذ</h2>
+        <p>نساعدك في الوصول إلى خدمات الطوارئ والمستشفيات بسهولة.</p>
+    </div>
+
+    <div class="card">
+        <h2>🏥 المستشفيات</h2>
+        <p>ابحث عن المستشفى المناسبة لك.</p>
+        <button onclick="location.href='hospitals.html'">
+            عرض المستشفيات
+        </button>
+    </div>
+
+    <div class="card">
+        <h2>🚑 الإسعاف</h2>
+        <p>الوصول إلى خدمات الإسعاف.</p>
+        <button onclick="location.href='ambulance.html'">
+            خدمات الإسعاف
+        </button>
+    </div>
+
+    <div class="card">
+        <h2>📍 تحديد الموقع</h2>
+        <p>ساعد فرق الطوارئ في معرفة موقعك.</p>
+        <button onclick="location.href='location.html'">
+            تحديد الموقع
+        </button>
+    </div>
+
+    <div class="card">
+        <h2>🤖 المساعد الذكي</h2>
+        <p>معلومات وإرشادات للطوارئ.</p>
+        <button onclick="location.href='assistant.html'">
+            افتح المساعد
+        </button>
+    </div>
+
+</div>
+
+<footer>
+    <p>مُنقذ © 2026</p>
+    <p>ثانية تصنع الفرق ❤️</p>
+</footer>
+
+</body>
+</html>

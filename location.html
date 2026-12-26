@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحديد الموقع - مُنقذ</title>
+<style>
+body {
+    font-family: Arial;
+    background: #f0f7fa;
+    margin: 0;
+    text-align: center;
+    color: #17324d;
+}
+header {
+    background: #087e8b;
+    color: white;
+    padding: 20px;
+}
+.card {
+    background: white;
+    padding: 25px;
+    margin: 25px auto;
+    border-radius: 15px;
+    max-width: 400px;
+}
+button {
+    background: #087e8b;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 10px;
+    font-size: 16px;
+}
+#result {
+    margin-top: 20px;
+    line-height: 1.8;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>📍 تحديد الموقع</h1>
+<p>تطبيق مُنقذ - ثانية تصنع الفرق</p>
+</header>
+
+<div class="card">
+<h2>اعرف موقعك الحالي</h2>
+<p>اضغط على الزر للسماح بتحديد موقعك.</p>
+
+<button onclick="getLocation()">
+تحديد موقعي
+</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+function getLocation() {
+    let result = document.getElementById("result");
+
+    if (navigator.geolocation) {
+        result.innerHTML = "جاري تحديد الموقع...";
+
+        navigator.geolocation.getCurrentPosition(
+            function(position) {
+                let lat = position.coords.latitude;
+                let lon = position.coords.longitude;
+
+                result.innerHTML =
+                "تم تحديد الموقع بنجاح!<br>" +
+                "خط العرض: " + lat + "<br>" +
+                "خط الطول: " + lon +
+                "<br><a target='_blank' href='https://www.google.com/maps?q=" + lat + "," + lon + "'>عرض على الخريطة</a>";
+            },
+            function() {
+                result.innerHTML = "تعذر تحديد الموقع. تأكد من السماح بالوصول للموقع وتشغيل الإنترنت.";
+            }
+        );
+    } else {
+        result.innerHTML = "المتصفح لا يدعم تحديد الموقع.";
+    }
+}
+</script>
+
+</body>
+</html>

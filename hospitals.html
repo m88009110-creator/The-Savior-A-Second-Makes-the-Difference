@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مستشفيات مُنقذ</title>
+<style>
+body {
+    font-family: Arial;
+    background: #f0f7fa;
+    margin: 0;
+    text-align: center;
+    color: #17324d;
+}
+header {
+    background: #087e8b;
+    color: white;
+    padding: 20px;
+}
+.container {
+    padding: 20px;
+}
+input {
+    padding: 13px;
+    width: 80%;
+    border: 1px solid #aaa;
+    border-radius: 10px;
+    font-size: 16px;
+}
+.card {
+    background: white;
+    padding: 20px;
+    margin: 15px auto;
+    border-radius: 12px;
+    max-width: 400px;
+}
+button {
+    background: #087e8b;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🏥 مستشفيات مُنقذ</h1>
+<p>العثور على المستشفى المناسبة</p>
+</header>
+
+<div class="container">
+
+<input type="text" id="search"
+placeholder="ابحث عن مستشفى">
+
+<div id="results">
+
+<div class="card">
+<h2>مستشفى النور</h2>
+<p>التخصصات: الطوارئ والقلب</p>
+<p>بيانات تجريبية - الأسرة متاحة افتراضياً</p>
+<button onclick="alert('معلومات مستشفى النور')">
+عرض التفاصيل
+</button>
+</div>
+
+<div class="card">
+<h2>مستشفى الشفاء</h2>
+<p>التخصصات: الأطفال والجراحة</p>
+<p>بيانات تجريبية</p>
+<button onclick="alert('معلومات مستشفى الشفاء')">
+عرض التفاصيل
+</button>
+</div>
+
+<div class="card">
+<h2>مستشفى الرحمة</h2>
+<p>التخصصات: الطوارئ والباطنة</p>
+<p>بيانات تجريبية</p>
+<button onclick="alert('معلومات مستشفى الرحمة')">
+عرض التفاصيل
+</button>
+</div>
+
+</div>
+</div>
+
+<script>
+document.getElementById("search").addEventListener("input", function() {
+    let value = this.value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(function(card) {
+        card.style.display =
+        card.innerText.toLowerCase().includes(value)
+        ? "block" : "none";
+    });
+});
+</script>
+
+</body>
+</html>

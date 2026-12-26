@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المساعد الذكي - مُنقذ</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f0f7fa;
+    margin: 0;
+    text-align: center;
+    color: #17324d;
+}
+header {
+    background: #087e8b;
+    color: white;
+    padding: 20px;
+}
+.container {
+    padding: 20px;
+}
+.card {
+    background: white;
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 15px;
+    max-width: 450px;
+}
+select, button {
+    padding: 12px;
+    margin: 10px;
+    border-radius: 8px;
+    font-size: 16px;
+}
+select {
+    width: 90%;
+    border: 1px solid #aaa;
+}
+button {
+    background: #087e8b;
+    color: white;
+    border: none;
+}
+#answer {
+    background: #e4f4f5;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🤖 المساعد الذكي</h1>
+<p>مُنقذ - ثانية تصنع الفرق</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>كيف يمكنني مساعدتك؟</h2>
+
+<p>اختر الحالة التي تريد معرفة معلومات عنها:</p>
+
+<select id="problem">
+<option value="">اختر الحالة</option>
+<option value="burn">الحروق</option>
+<option value="bleeding">النزيف</option>
+<option value="faint">الإغماء</option>
+<option value="choking">الاختناق</option>
+</select>
+
+<br>
+
+<button onclick="showAnswer()">عرض الإرشادات</button>
+
+<div id="answer">
+ستظهر الإرشادات هنا.
+</div>
+
+</div>
+</div>
+
+<script>
+function showAnswer() {
+
+let problem = document.getElementById("problem").value;
+let answer = document.getElementById("answer");
+
+let data = {
+burn: "ابتعد عن مصدر الحرارة، وبرّد المنطقة المصابة بماء جارٍ معتدل البرودة لمدة 20 دقيقة. لا تضع الثلج أو الكريمات. اطلب المساعدة الطبية.",
+bleeding: "اطلب المساعدة الطبية فورًا، واضغط على مكان النزيف بقطعة قماش نظيفة. لا تزل أي جسم مغروس في الجرح.",
+faint: "ساعد الشخص على الاستلقاء في مكان آمن، وتأكد من التنفس. لا تعطِه طعامًا أو شرابًا وهو فاقد الوعي. اتصل بالإسعاف إذا لم يستعد وعيه سريعًا.",
+choking: "إذا كان الشخص لا يستطيع التنفس أو الكلام، اتصل بالإسعاف 123 فورًا واطلب مساعدة شخص بالغ مدرّب على الإسعافات الأولية."
+};
+
+if (problem === "") {
+answer.innerHTML = "من فضلك اختر الحالة أولاً.";
+} else {
+answer.innerHTML = data[problem] +
+"<br><br><strong>تنبيه:</strong> هذه معلومات توعوية ولا تغني عن الإسعاف أو الطبيب.";
+}
+
+}
+</script>
+
+</body>
+</html>
